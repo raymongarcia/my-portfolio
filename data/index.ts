@@ -108,6 +108,18 @@ export const projects = [
     ],
     link: "/ui.apple.com",
   },
+  {
+    id: 5,
+    title: "Manufacturing Quotation Management System",
+    des: "A web system for creating, tracking, and managing manufacturing quotations. It centralizes quotation workflows with role-based accounts managed by administrators, making pricing and approvals faster and more organized.",
+    img: "https://raymongarcia.github.io/my-portfolio/p2.svg",
+    iconLists: [
+      "https://raymongarcia.github.io/my-portfolio/next.svg",
+      "https://raymongarcia.github.io/my-portfolio/tail.svg",
+      "https://raymongarcia.github.io/my-portfolio/ts.svg",
+    ],
+    link: "https://mqms.vercel.app/",
+  },
 ];
 
 export const testimonials = [
