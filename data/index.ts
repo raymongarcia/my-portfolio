@@ -118,6 +118,18 @@ export const projects = [
     ],
     link: "https://mandarin-training.vercel.app/",
   },
+  {
+    id: 4,
+    title: "MQMS",
+    des: "A manufacturing quotation management system for creating, tracking, and managing quotations.",
+    img: "/p2.svg",
+    iconLists: [
+      "https://raymongarcia.github.io/my-portfolio/next.svg",
+      "https://raymongarcia.github.io/my-portfolio/tail.svg",
+      "https://raymongarcia.github.io/my-portfolio/ts.svg",
+    ],
+    link: "https://mqms.vercel.app/",
+  },
 ];
 
 export const testimonials = [
