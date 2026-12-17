@@ -1,94 +1,58 @@
-"use client";
+import { featured, others, type Project } from "@/data";
+import { asset } from "@/lib/asset";
 
-import { projects } from "@/data";
-import { PinContainer } from "./ui/Pin";
-import Image from "next/image";
+const Work = ({ project }: { project: Project }) => (
+  <article className={`work work--${project.slug}`} id={project.slug}>
+    <div className="work__shots">
+      {project.shots.map((shot) => (
+        <a key={shot.src} className="shot" href={asset(shot.src)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={asset(shot.src)}
+            width={shot.width}
+            height={shot.height}
+            alt={`${shot.alt}. Opens the full-size screenshot.`}
+            loading="lazy"
+          />
+        </a>
+      ))}
+    </div>
+    <div className="work__text">
+      <h3>{project.title}</h3>
+      <p>{project.des}</p>
+      <p className="work__stack">{project.stack}</p>
+      {project.link && (
+        <a className="btn--secondary" href={project.link}>
+          Visit {project.title}
+        </a>
+      )}
+    </div>
+  </article>
+);
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
-const RecentProjects = () => {
-  return (
-    <section id="projects">
-      <div className="py-20">
-        <h1 className="heading">
-          A small selection of{" "}
-          <span className="text-purple">recent projects</span>
-        </h1>
-        <div className="flex flex-wrap items-center justify-center p-4 gap-16 mt-10">
-          {projects.map((item) => (
-            <div
-              className="lg:min-h-[32.5rem] h-[25rem] flex items-center justify-center sm:w-96 w-[80vw]"
-              key={item.id}
-            >
-              <PinContainer
-                title={item.link}
-                href={item.link}
-              >
-                <div className="relative flex items-center justify-center sm:w-96 w-[80vw] overflow-hidden h-[20vh] lg:h-[30vh] mb-10">
-                  <div
-                    className="relative w-full h-full overflow-hidden lg:rounded-3xl"
-                    style={{ backgroundColor: "#13162D" }}
-                  >
-                    <Image height={300} width={300} src="https://raymongarcia.github.io/my-portfolio/bg.png" alt="bgimg" />
-                  </div>
-                  <Image
-                    height={300}
-                    width={300}
-                    src={`${basePath}${item.img}`}
-                    alt="cover"
-                    className="z-10 absolute bottom-0"
-                  />
-                </div>
-
-                <h1 className="font-bold lg:text-2xl md:text-xl text-base line-clamp-1">
-                  {item.title}
-                </h1>
-
-                <p
-                  className="lg:text-xl lg:font-normal font-light text-sm line-clamp-2"
-                  style={{
-                    color: "#BEC1DD",
-                    margin: "1vh 0",
-                  }}
-                >
-                  {item.des}
-                </p>
-
-                <div className="flex items-center justify-between mt-7 mb-3">
-                  <div className="flex items-center">
-                    {item.iconLists.map((icon, index) => (
-                      <div
-                        key={index}
-                        className="border border-white/[.2] rounded-full bg-black lg:w-10 lg:h-10 w-8 h-8 flex justify-center items-center"
-                        style={{
-                          transform: `translateX(-${5 * index + 2}px)`,
-                        }}
-                      >
-                        <Image
-                          height={300}
-                          width={300}
-                          src={icon}
-                          alt="icon5"
-                          className="p-2"
-                        />
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* <div className="flex justify-center items-center">
-                  <p className="flex lg:text-xl md:text-xs text-sm text-purple">
-                    Check Live Site
-                  </p>
-                  <FaLocationArrow className="ms-3" color="#CBACF9" />
-                </div> */}
-                </div>
-              </PinContainer>
-            </div>
-          ))}
-        </div>
+const RecentProjects = () => (
+  <section id="projects" className="projects">
+    <div className="container">
+      <h2 className="visually-hidden">Projects</h2>
+      <ul className="index" aria-label="All projects">
+        {[...featured, ...others].map((project) => (
+          <li key={project.slug}>
+            <a href={`#${project.slug}`}>{project.title}</a>
+          </li>
+        ))}
+      </ul>
+      <div className="works">
+        {featured.map((project) => (
+          <Work key={project.slug} project={project} />
+        ))}
       </div>
-    </section>
-  );
-};
+      <div className="works works--small">
+        {others.map((project) => (
+          <Work key={project.slug} project={project} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default RecentProjects;

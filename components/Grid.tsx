@@ -1,28 +1,32 @@
-import { gridItems } from "@/data";
-import { BentoGrid, BentoGridItem } from "./ui/BentoGrid";
+import { techStack } from "@/data";
+import CopyEmail from "./CopyEmail";
 
-const Grid = () => {
-  return (
-    <section id="about">
-      <BentoGrid className="w-full py-20">
-        {gridItems.map((item, i) => (
-          <BentoGridItem
-            id={item.id}
-            key={i}
-            title={item.title}
-            description={item.description}
-            // remove icon prop
-            // remove original classname condition
-            className={item.className}
-            img={item.img}
-            imgClassName={item.imgClassName}
-            titleClassName={item.titleClassName}
-            spareImg={item.spareImg}
-          />
-        ))}
-      </BentoGrid>
-    </section>
-  );
-};
+const Grid = () => (
+  <section id="about" className="about">
+    <div className="container">
+      <h2>I prioritize client collaboration, fostering open communication</h2>
+      <dl className="facts">
+        <div>
+          <dt>My tech stack</dt>
+          <dd className="facts__stack">{techStack.join(", ")}</dd>
+        </div>
+        <div>
+          <dt>Time zones</dt>
+          <dd>I’m very flexible with time zone communications</dd>
+        </div>
+        <div>
+          <dt>Currently building</dt>
+          <dd>An Esports Team Management System</dd>
+        </div>
+        <div>
+          <dt>Start a project together?</dt>
+          <dd>
+            <CopyEmail />
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+);
 
 export default Grid;

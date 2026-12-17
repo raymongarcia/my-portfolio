@@ -1,3 +1,5 @@
+export const email = "johnraymonm@gmail.com";
+
 export const navItems = [
   { name: "About", link: "#about" },
   { name: "Projects", link: "#projects" },
@@ -5,131 +7,93 @@ export const navItems = [
   { name: "Contact", link: "#contact" },
 ];
 
-export const gridItems = [
-  {
-    id: 1,
-    title: "I prioritize client collaboration, fostering open communication ",
-    description: "",
-    className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[60vh]",
-    imgClassName: "w-full h-full",
-    titleClassName: "justify-end",
-    img: "https://raymongarcia.github.io/my-portfolio/b1.svg",
-    spareImg: "",
-  },
-  {
-    id: 2,
-    title: "I'm very flexible with time zone communications",
-    description: "",
-    className: "lg:col-span-2 md:col-span-3 md:row-span-2",
-    imgClassName: "",
-    titleClassName: "justify-start",
-    img: "",
-    spareImg: "",
-  },
-  {
-    id: 3,
-    title: "My tech stack",
-    description: "I constantly try to improve",
-    className: "lg:col-span-2 md:col-span-3 md:row-span-2",
-    imgClassName: "",
-    titleClassName: "justify-center",
-    img: "",
-    spareImg: "",
-  },
-  {
-    id: 4,
-    title: "Tech enthusiast with a passion for development.",
-    description: "",
-    className: "lg:col-span-2 md:col-span-3 md:row-span-1",
-    imgClassName: "",
-    titleClassName: "justify-start",
-    img: "https://raymongarcia.github.io/my-portfolio/grid.svg",
-    spareimg: "https://raymongarcia.github.io/my-portfolio/b4.svg",
-  },
+export const techStack = ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind", "MongoDB"];
 
-  {
-    id: 5,
-    title: "Currently building a Esports Team Management System",
-    description: "The Inside Scoop",
-    className: "md:col-span-3 md:row-span-2",
-    imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
-    titleClassName: "justify-center md:justify-start lg:justify-center",
-    img: "https://raymongarcia.github.io/my-portfolio/b5.svg",
-    spareimg: "https://raymongarcia.github.io/my-portfolio/grid.svg",
-  },
-  {
-    id: 6,
-    title: "Do you want to start a project together?",
-    description: "",
-    className: "lg:col-span-2 md:col-span-3 md:row-span-1",
-    imgClassName: "",
-    titleClassName: "justify-center md:max-w-full max-w-60 text-center",
-    img: "",
-    spareImg: "",
-  },
+export type Shot = { src: string; alt: string; width: number; height: number };
+
+export type Project = {
+  slug: string;
+  title: string;
+  des: string;
+  stack: string;
+  shots: Shot[];
+  /** Only for deployments that are known to be this project. */
+  link?: string;
+};
+
+const project = (
+  slug: string,
+  title: string,
+  des: string,
+  stack: string,
+  shots: [file: string, alt: string, width: number, height: number][],
+  link?: string,
+): Project => ({
+  slug,
+  title,
+  des,
+  stack,
+  link,
+  shots: shots.map(([file, alt, width, height]) => ({ src: `/projects/${file}.webp`, alt, width, height })),
+});
+
+/**
+ * Every screenshot is a capture of the running app with sample data.
+ * `featured` projects are shown large, in this order; `others` follow in a grid.
+ */
+export const featured: Project[] = [
+  project("pila-queue", "Pila Queue", "A kiosk, live queue and SMS alerts for hospitals and city halls.", "React, Fastify, Socket.IO, SQLite", [
+    ["pila-queue", "Pila Queue’s hospital TV display, calling tickets P-IM-001 and P-OB-001 to two vitals stations", 1920, 1200],
+  ]),
+  project("tableside", "Tableside", "Guests order from a QR code and the kitchen sees it live.", "React, Fastify, Socket.IO, PayMongo", [
+    ["tableside-kitchen", "Tableside’s kitchen display with open tickets for tables 2, 5 and 7", 1920, 747],
+    ["tableside-guest", "Tableside’s menu on a guest’s phone at table 2", 780, 1688],
+  ]),
+  project("mqms", "MQMS", "A manufacturing quotation management system for creating, tracking, and managing quotations.", "Next.js, PostgreSQL, Drizzle, Supabase", [
+    ["mqms", "A new quotation in MQMS, step 1 of 8, filled with sample data", 1600, 929],
+  ], "https://mqms.vercel.app/"),
+  project("kilig", "Kilig", "Ask someone out with a small game they have to win first.", "React, Fastify, SQLite, PayMongo", [
+    ["kilig", "Kilig’s home page with a solved word game that asks “Will you go out with me?”", 1600, 929],
+  ]),
+  project("little-mandarin", "Little Mandarin", "A platform for learning Mandarin.", "Next.js, TypeScript, Supabase", [
+    ["little-mandarin", "Little Mandarin’s overview with learner paths and the first lesson", 1600, 929],
+  ], "https://mandarin-training.vercel.app/"),
+  project("hcm", "HCM Workspace", "People, time off and attendance for several companies.", "Next.js, PostgreSQL, Drizzle, Better Auth", [
+    ["hcm", "HCM Workspace’s dashboard with leave requests waiting for approval", 1600, 929],
+  ]),
+  project("jk-car-surprise", "JK Car Surprise", "A website for discovering and booking car surprise experiences.", "Next.js, MongoDB, Stripe", [
+    ["jk-car-surprise", "JK Car Surprise’s shop with three packages and their prices", 1600, 929],
+  ], "https://jkcarsurprise.vercel.app/"),
+  project("airp", "AIRP", "A small ERP, from quote to invoice and purchase order to stock.", "Next.js, MUI, PostgreSQL, Drizzle", [
+    ["airp", "AIRP’s dashboard with sales, inventory and purchasing totals from demo data", 1600, 929],
+  ]),
 ];
 
-export const projects = [
-  {
-    id: 1,
-    title: "JK Car Surprise",
-    des: "A website for discovering and booking car surprise experiences.",
-    img: "/projects/jkcarsurprise.png",
-    iconLists: [
-      "https://raymongarcia.github.io/my-portfolio/next.svg",
-      "https://raymongarcia.github.io/my-portfolio/re.svg",
-      "https://raymongarcia.github.io/my-portfolio/tail.svg",
-      "https://raymongarcia.github.io/my-portfolio/ts.svg",
-      "https://raymongarcia.github.io/my-portfolio/nest.svg",
-      "https://raymongarcia.github.io/my-portfolio/vercel.svg",
-      "https://raymongarcia.github.io/my-portfolio/mongo.svg",
-    ],
-    link: "https://jkcarsurprise.vercel.app/",
-  },
-  {
-    id: 2,
-    title: "Teachflow",
-    des: "An education platform for teaching and learning workflows.",
-    img: "/projects/teachflow.png",
-    iconLists: [
-      "https://raymongarcia.github.io/my-portfolio/next.svg",
-      "https://raymongarcia.github.io/my-portfolio/re.svg",
-      "https://raymongarcia.github.io/my-portfolio/tail.svg",
-      "https://raymongarcia.github.io/my-portfolio/ts.svg",
-      "https://raymongarcia.github.io/my-portfolio/nest.svg",
-      "https://raymongarcia.github.io/my-portfolio/vercel.svg",
-      "https://raymongarcia.github.io/my-portfolio/supabase.svg",
-    ],
-    link: "https://teachflow-gray.vercel.app/login",
-  },
-  {
-    id: 3,
-    title: "Little Mandarin",
-    des: "A platform for learning Mandarin.",
-    img: "/projects/mandarin-training.png",
-    iconLists: [
-      "https://raymongarcia.github.io/my-portfolio/next.svg",
-      "https://raymongarcia.github.io/my-portfolio/re.svg",
-      "https://raymongarcia.github.io/my-portfolio/tail.svg",
-      "https://raymongarcia.github.io/my-portfolio/ts.svg",
-      "https://raymongarcia.github.io/my-portfolio/nest.svg",
-      "https://raymongarcia.github.io/my-portfolio/vercel.svg",
-      "https://raymongarcia.github.io/my-portfolio/supabase.svg",
-    ],
-    link: "https://mandarin-training.vercel.app/",
-  },
-  {
-    id: 4,
-    title: "MQMS",
-    des: "A manufacturing quotation management system for creating, tracking, and managing quotations.",
-    img: "/p2.svg",
-    iconLists: [
-      "https://raymongarcia.github.io/my-portfolio/next.svg",
-      "https://raymongarcia.github.io/my-portfolio/tail.svg",
-      "https://raymongarcia.github.io/my-portfolio/ts.svg",
-    ],
-    link: "https://mqms.vercel.app/",
-  },
+export const others: Project[] = [
+  project("teachflow", "Teachflow", "An education platform for teaching and learning workflows.", "Next.js, Supabase", [
+    ["teachflow-app", "Teachflow’s sign-in page", 1440, 900],
+  ], "https://teachflow-gray.vercel.app/login"),
+  project("anong-ulam", "Anong Ulam?", "Filipino meals from what you have and your budget.", "Next.js, Tailwind", [
+    ["anong-ulam", "Anong Ulam’s ingredient picker and its best picks within budget", 1440, 900],
+  ]),
+  project("studiq", "Studiq", "A study planner that builds your first week.", "Next.js, NestJS, Prisma", [
+    ["studiq", "Studiq’s landing page", 1440, 900],
+  ]),
+  project("alabok", "Alabok", "A memorial app for remembering loved ones.", "Next.js, Redux, Flutter", [
+    ["alabok", "Three Alabok phone screens: the feed, the marketplace and the inbox", 1440, 900],
+  ]),
+  project("qr-price-survey", "QR price survey", "A QR payment demo that also records market prices.", "HTML, JavaScript", [
+    ["qr-price-survey", "The QR payment demo with a 46 peso rice order and its QR code", 1440, 900],
+  ]),
+  project("job-fit-reviewer", "Job fit reviewer", "Checks a job description against your resume with Claude.", "JavaScript, Claude", [
+    ["job-fit-reviewer", "Job fit reviewer’s cheat sheet form", 1440, 900],
+  ]),
+  project("biasly-news", "Biasly News", "The design system for a news reader.", "Next.js, Tailwind", [
+    ["biasly-news", "Biasly News typography and button styles", 1440, 900],
+  ]),
+  project("sureprise", "Sureprise", "An early build of a surprise gift shop.", "Next.js, Tailwind", [
+    ["sureprise", "Sureprise’s trending product and gift categories", 1440, 900],
+  ]),
 ];
 
 export const testimonials = [
@@ -138,116 +102,67 @@ export const testimonials = [
       "You're one of the most reliable developers I've worked with. Your attention to detail and ability to craft user-friendly React applications make a huge difference in the projects we deliver. It's clear you take pride in creating clean, efficient code, and it inspires the rest of the team to aim higher.",
     name: "Karlo Calzada",
     title: "Advanced App Engineering Specialist",
-    pic: "https://raymongarcia.github.io/my-portfolio/karlo.jpg",
+    pic: "/karlo.jpg",
   },
   {
     quote:
       "Honestly, your work stands out. The way you approach complex frontend challenges and turn them into seamless, intuitive user interfaces is impressive. It’s always reassuring to know that when you’re on a project, the frontend is going to look and function perfectly.",
     name: "James Carl Junio",
     title: "Custom Software Engineering Specialist",
-    pic: "https://raymongarcia.github.io/my-portfolio/james.jpeg",
+    pic: "/james.jpeg",
   },
   {
     quote:
       "I’ve learned so much just by collaborating with you. You not only create amazing React-based solutions but also bring fresh ideas and creative energy to the team. Your commitment to delivering quality results on time really sets a great example for all of us.",
     name: "Lysa Dee Fabilla",
     title: "Custom Software Engineering Analyst",
-    pic: "https://raymongarcia.github.io/my-portfolio/lysa.jpg",
+    pic: "/lysa.jpg",
   },
-  // {
-  //   quote:
-  //     "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-  //   name: "Michael Johnson",
-  //   title: "Director of AlphaStream Technologies",
-  //   pic: "karlo.jpg"
-  // },
-  // {
-  //   quote:
-  //     "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-  //   name: "Michael Johnson",
-  //   title: "Director of AlphaStream Technologies",
-  //   pic: "karlo.jpg"
-  // },
 ];
 
 export const companies = [
-  {
-    id: 1,
-    name: "vasavah",
-    img: "",
-    nameImg: "https://raymongarcia.github.io/my-portfolio/vasavah.png",
-  },
-  {
-    id: 2,
-    name: "accenture",
-    img: "",
-    nameImg: "https://raymongarcia.github.io/my-portfolio/acn.svg",
-  },
-  {
-    id: 3,
-    name: "cosmotech",
-    img: "",
-    nameImg: "https://raymongarcia.github.io/my-portfolio/cosmotech.png",
-  },
-  {
-    id: 4,
-    name: "slickdigital",
-    img: "https://raymongarcia.github.io/my-portfolio/s.svg",
-    nameImg: "https://raymongarcia.github.io/my-portfolio/slick_digital.png",
-  },
-  // {
-  //   id: 5,
-  //   name: "docker.",
-  //   img: "https://raymongarcia.github.io/my-portfolio/dock.svg",s
-  //   nameimg: "https://raymongarcia.github.io/my-portfolio/dockerName.svg",
-  // },
+  { name: "Vasavah", img: "/vasavah.png", width: 1920, height: 498 },
+  { name: "Accenture", img: "/acn.svg", width: 1658, height: 436 },
+  { name: "Cosmotech", img: "/cosmotech.png", width: 335, height: 154 },
+  { name: "Slick Digital", img: "/slick_digital.png", width: 200, height: 200 },
 ];
 
 export const workExperience = [
   {
-    id: 1,
     title: "Frontend Engineer Intern",
     desc: "Assisted in the development of a web-based platform using React.js, enhancing interactivity.",
-    className: "md:col-span-2",
-    thumbnail: "https://raymongarcia.github.io/my-portfolio/exp1.svg",
   },
   {
-    id: 2,
     title: "Junior Frontend Developer",
     desc: "Designed and developed system app using React Js and Node Js.",
-    className: "md:col-span-2", // change to md:col-span-2
-    thumbnail: "https://raymongarcia.github.io/my-portfolio/exp2.svg",
   },
   {
-    id: 3,
     title: "Custom App Engineering Analyst",
-    desc: "Help build to transform old websites to new techstack which is React Js",
-    className: "md:col-span-2", // change to md:col-span-2
-    thumbnail: "https://raymongarcia.github.io/my-portfolio/exp3.svg",
+    desc: "Helped move old websites to a new tech stack, React.",
   },
   {
-    id: 4,
     title: "Frontend Developer",
     desc: "Developed and maintained user-facing features using modern frontend technologies.",
-    className: "md:col-span-2",
-    thumbnail: "https://raymongarcia.github.io/my-portfolio/exp4.svg",
+  },
+];
+
+export const approach = [
+  {
+    title: "Planning & Strategy",
+    des: "We map out your website’s goals, target audience and key functionalities, then its structure, navigation and content.",
+  },
+  {
+    title: "Development & Progress Update",
+    des: "Once we agree on the plan, I cue my lofi playlist and dive into coding. I keep you updated every step of the way.",
+  },
+  {
+    title: "Development & Launch",
+    des: "Based on the approved design, I translate everything into functional code, building your website from the ground up.",
   },
 ];
 
 export const socialMedia = [
-  {
-    id: 1,
-    img: "https://raymongarcia.github.io/my-portfolio/git.svg",
-    link: "https://github.com/InventorRaymon",
-  },
-  {
-    id: 2,
-    img: "https://raymongarcia.github.io/my-portfolio/twit.svg",
-    link: "https://x.com/RaymonMamon",
-  },
-  {
-    id: 3,
-    img: "https://raymongarcia.github.io/my-portfolio/link.svg",
-    link: "https://www.linkedin.com/in/john-raymon-macalib-og-39a12b206/",
-  },
+  { name: "GitHub", link: "https://github.com/raymongarcia" },
+  { name: "X", link: "https://x.com/RaymonMamon" },
+  { name: "LinkedIn", link: "https://www.linkedin.com/in/john-raymon-macalib-og-39a12b206/" },
 ];
