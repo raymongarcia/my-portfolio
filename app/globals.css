@@ -1,12 +1,12 @@
 /* Hallmark · shape: Catalogue · genre: editorial · theme: Grid (deal 2/3, seed portfolio-full-stack-web-developer-0f79·9f6211f9·2026-12-17·r0) · redesign: full
- * hero: Stage · nav: edge-aligned · footer: statement · imagery: screenshots 17 (the running apps) and the owner's portrait · signature: sixteen project names as one ragged index, each leading to its real screen
+ * hero: Stage · nav: edge-aligned · footer: statement · imagery: screenshots 20 (the running apps) and the owner's portrait · signature: seventeen project names as one ragged index, each leading to its real screen
  * axes: light/grotesk-sans/cool · posture: full-palette · contrast: pass · fold: pass · draw: 1dfdaf, shape and hero swapped for the material · v2.0.0 */
 /* Hallmark · dismissed 40 · the hero gradient is two hard-edged fields: ink text sits only on the paper stop and paper text only on the ultramarine stop */
 /* Hallmark · waive 44c · the portrait is a cut-out standing on the fold · its centre follows the base of the field, while the hero text centres in the screen */
 /* Hallmark · waive 71 · each project title captions the screenshot above it · the 96px under a title separates one project from the next */
 /* Hallmark · answered F6 · those titles are project names and hold no figures */
 /* Hallmark · dropped onMouseEnter, onMouseLeave · the approach cards hid their text until hover; it now shows at once */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, sixteen captures of mixed quality; the eight strongest run large and the rest share one even grid */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, captures of mixed quality; the three featured projects run large and the other fourteen share one even grid */
 @import "./tokens.css";
 @import "./base.css";
 /* No @tailwind base or components: Preflight would undo base.css's type scale, and Tailwind's .container its gutters. */
@@ -56,21 +56,18 @@ ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; list-style: none; }
 .index { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-xl); margin-bottom: var(--space-3xl); }
 .index a { display: inline-block; padding-block: var(--space-2xs); font: var(--display-weight) var(--text-section)/1.05 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
 .index a:hover, .index a:active { color: var(--color-mark); }
-.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xl) var(--gap-columns); }
-.works--small { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin-top: var(--section-gap); }
+.works { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3xl) var(--gap-columns); }
+.works--small { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin-top: var(--section-gap); }
 .work { min-width: 0; scroll-margin-top: var(--space-xl); }
 .work:target h3 { color: var(--color-mark); }
-.work--pila-queue, .work--tableside { grid-column: 1 / -1; }
 .shot { display: block; background: var(--color-paper-2); }
 .shot img { width: 100%; outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
-.work--pila-queue img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; }
-.work--tableside .work__shots { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 3fr); gap: var(--gap-columns); }
-.work--tableside .shot:last-child { position: relative; }
-.work--tableside .shot:last-child img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 0; }
+/* The columns follow the shapes of the two captures, 1920x1200 and 780x1688, so both end at the same height. */
+.works--featured .work__shots { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.462fr); align-items: start; gap: var(--gap-columns); }
 .work__text { display: grid; align-content: start; justify-items: start; gap: var(--space-xs); padding-top: var(--space-md); }
 .work__stack { color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
-.work--pila-queue .work__text, .work--tableside .work__text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap-columns); }
-.work--pila-queue h3, .work--tableside h3 { grid-row: span 2; font-size: var(--text-section); }
+.works--featured .work__text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap-columns); }
+.works--featured h3 { grid-row: span 3; font-size: var(--text-section); }
 
 /* About */
 .about { padding-bottom: var(--section-gap-l); }
@@ -142,10 +139,9 @@ ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; list-style: none; }
   .site-nav nav { flex-wrap: wrap; gap: 0 var(--space-md); }
   .works, .works--small { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
   .index { gap: 0 var(--space-lg); margin-bottom: var(--space-2xl); }
-  .work--tableside .work__shots { grid-template-columns: minmax(0, 1fr); }
-  .work--tableside .shot:last-child { width: 70%; aspect-ratio: 3 / 5; }
-  .work--pila-queue .work__text, .work--tableside .work__text { grid-template-columns: minmax(0, 1fr); }
-  .work--pila-queue h3, .work--tableside h3 { grid-row: auto; }
+  .works--featured .work__shots, .works--featured .work__text { grid-template-columns: minmax(0, 1fr); }
+  .works--featured .shot:last-child { width: 60%; }
+  .works--featured h3 { grid-row: auto; }
   .companies { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--space-lg); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
