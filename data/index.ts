@@ -93,12 +93,6 @@ export const others: Project[] = [
   project("qr-price-survey", "QR price survey", "A QR payment demo that also records market prices.", "HTML, JavaScript", [
     ["qr-price-survey", "The QR payment demo with a 350 peso order of rice and eggs and its QR code", 1440, 900],
   ]),
-  project("job-fit-reviewer", "Job fit reviewer", "Checks a job description against your resume with Claude.", "JavaScript, Claude", [
-    ["job-fit-reviewer", "Job fit reviewer’s form for a job description, next to where the review appears", 1440, 900],
-  ]),
-  project("biasly-news", "Biasly News", "The design system for a news reader.", "Next.js, Tailwind", [
-    ["biasly-news", "Biasly News typography and button styles", 1440, 900],
-  ]),
 ];
 
 export const testimonials = [

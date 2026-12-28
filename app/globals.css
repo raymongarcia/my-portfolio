@@ -1,12 +1,12 @@
 /* Hallmark · shape: Catalogue · genre: editorial · theme: Grid (deal 2/3, seed portfolio-full-stack-web-developer-0f79·9f6211f9·2026-12-17·r0) · redesign: full
- * hero: Stage · nav: edge-aligned · footer: statement · imagery: screenshots 20 (the running apps) and the owner's portrait · signature: seventeen project names as one ragged index, each leading to its real screen
+ * hero: Stage · nav: edge-aligned · footer: statement · imagery: screenshots 18 (the running apps) and the owner's portrait · signature: fifteen project names as one ragged index, each leading to its real screen
  * axes: light/grotesk-sans/cool · posture: full-palette · contrast: pass · fold: pass · draw: 1dfdaf, shape and hero swapped for the material · v2.0.0 */
 /* Hallmark · dismissed 40 · the hero gradient is two hard-edged fields: ink text sits only on the paper stop and paper text only on the ultramarine stop */
 /* Hallmark · waive 44c · the portrait is a cut-out standing on the fold · its centre follows the base of the field, while the hero text centres in the screen */
 /* Hallmark · waive 71 · each project title captions the screenshot above it · the 96px under a title separates one project from the next */
 /* Hallmark · answered F6 · those titles are project names and hold no figures */
 /* Hallmark · dropped onMouseEnter, onMouseLeave · the approach cards hid their text until hover; it now shows at once */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, captures of mixed quality; the three featured projects run large and the other fourteen share one even grid */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, captures of mixed quality; the three featured projects run large and the other twelve share one even grid */
 @import "./tokens.css";
 @import "./base.css";
 /* No @tailwind base or components: Preflight would undo base.css's type scale, and Tailwind's .container its gutters. */
