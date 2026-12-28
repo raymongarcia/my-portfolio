@@ -2,7 +2,7 @@ import { featured, others, type Project } from "@/data";
 import { asset } from "@/lib/asset";
 
 const Work = ({ project }: { project: Project }) => (
-  <article className={`work work--${project.slug}`} id={project.slug}>
+  <article className="work" id={project.slug}>
     <div className="work__shots">
       {project.shots.map((shot) => (
         <a key={shot.src} className="shot" href={asset(shot.src)}>
@@ -41,7 +41,7 @@ const RecentProjects = () => (
           </li>
         ))}
       </ul>
-      <div className="works">
+      <div className="works works--featured">
         {featured.map((project) => (
           <Work key={project.slug} project={project} />
         ))}
