@@ -42,3 +42,6 @@ next-env.d.ts
 .obsidian-vault/.obsidian/workspace.json
 .obsidian-vault/.obsidian/workspace-mobile.json
 .claude/settings.local.json
+
+# graphify: generated code graph, rebuild with `graphify update .`
+graphify-out/
